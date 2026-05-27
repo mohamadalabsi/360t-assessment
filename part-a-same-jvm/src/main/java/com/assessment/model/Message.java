@@ -1,16 +1,14 @@
 package com.assessment.model;
 
 /**
-  Responsibility: Immutable value object that represents one message
-  passed between two players.
-
-  Carries:
-    senderName - who sent this (used in logs)
-    content    - the actual text
-
-  Immutable because Message objects cross thread boundaries.
-  Final fields mean no thread can modify a message after creation.
-  No synchronisation needed.
+ * Responsibility: Immutable value object that represents one message
+ * passed between two players.
+ *
+ * Carries:
+ *  senderName - who sent this (used in logs)
+ *  content    - the actual text
+ *
+ *
  */
 public final class Message {
 

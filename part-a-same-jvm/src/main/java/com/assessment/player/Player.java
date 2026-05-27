@@ -5,35 +5,35 @@ import com.assessment.model.Message;
 import java.util.function.BooleanSupplier;
 
 /**
-  Responsibility: Implements the game protocol for one player.
-  Runs on its own dedicated thread.
-
-  A Player knows only:
-    - its own name
-    - where to read messages from  (inbox)
-    - where to write messages to   (outbox)
-    - whether it starts the game   (isInitiator)
-    - when to stop                 (stopCondition)
-
-  A Player does NOT know:
-    - anything about the other Player
-    - how the channel works internally
-    - how the stop signal is produced
-
-  Protocol - Initiator:
-    1. Send "Hello" to open the game.
-    2. Wait for reply.
-    3. Build next message: reply content + " " + next send counter.
-    4. Repeat until 10 sent and 10 received.
-
-  Protocol - Responder:
-    1. Wait for a message.
-    2. Build reply: received content + " " + own send counter.
-    3. Send reply.
-    4. Repeat until stop condition is true.
-
-  Message rule (requirement 3):
-    reply = received.content + " " + this player's send counter
+ * Responsibility: Implements the game protocol for one player.
+ * Runs on its own dedicated thread.
+ *
+ * A Player knows only:
+ *  - its own name
+ *  - where to read messages from  (inbox)
+ *  - where to write messages to   (outbox)
+ *  - whether it starts the game   (isInitiator)
+ *  - when to stop                 (stopCondition)
+ *
+ * A Player does NOT know:
+ *   - anything about the other Player
+ *  - how the channel works internally
+ *  - how the stop signal is produced
+ *
+ * Protocol - Initiator:
+ *  1. Send "Hello" to open the game.
+ *  2. Wait for reply.
+ *  3. Build next message: reply content + " " + next send counter.
+ *  4. Repeat until 10 sent and 10 received.
+ *
+ * Protocol - Responder:
+ *  1. Wait for a message.
+ *  2. Build reply: received content + " " + own send counter.
+ *  3. Send reply.
+ *  4. Repeat until stop condition is true.
+ *
+ * Message rule (requirement 3):
+ *  reply = received.content + " " + this player's send counter
  */
 public final class Player implements Runnable {
 
@@ -74,9 +74,7 @@ public final class Player implements Runnable {
         System.out.println(name + " finished. Total messages sent: " + sentCount);
     }
 
-    // ------------------------------------------------------------------
     // Initiator: sends first, then receive/send for 10 rounds
-    // ------------------------------------------------------------------
 
     private void runAsInitiator() throws InterruptedException {
         int received = 0;
@@ -102,9 +100,7 @@ public final class Player implements Runnable {
                 name, sentCount, received);
     }
 
-    // ------------------------------------------------------------------
     // Responder: receive then reply, until stop signal observed
-    // ------------------------------------------------------------------
 
     private void runAsResponder() throws InterruptedException {
         while (!stopCondition.getAsBoolean()) {
@@ -127,7 +123,6 @@ public final class Player implements Runnable {
         System.out.println(name + " stop condition observed - exiting.");
     }
 
-    // ------------------------------------------------------------------
 
     private void send(String content) throws InterruptedException {
         sentCount++;
